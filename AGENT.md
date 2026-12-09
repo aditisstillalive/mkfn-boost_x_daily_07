@@ -107,8 +107,9 @@ posts it names. A resubmission the house refuses leaves the earlier entry counti
 
     mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
-It copies `POSTS.json` to `out/POSTS.json`, prints nothing on success and finishes with exit code 0 (`echo $?`
-prints 0). A program that exits with an error fails the entry before it is scored, whatever its posts: fix anything
+It checks `POSTS.json` (1 to 4 distinct x.com status addresses), copies it to `out/POSTS.json`, prints a one-line
+summary on success (`POSTS.json: <n> post(s) checked and copied`, plus any warnings on stderr) and finishes with exit
+code 0 (`echo $?` prints 0). A program that exits with an error fails the entry before it is scored, whatever its posts: fix anything
 that stops it, and keep `main.ts` that simple, since nothing it writes is scored.
 
 ## 7. Check and submit
